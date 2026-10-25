@@ -5,6 +5,7 @@
 
 **初めて読むなら:** [レーダー座標と地理座標](Radar-Coordinates) → [ルックアップテーブル](Lookup-Table) → [ジオコーディング](Geocoding)
 → [切り出し（subset）](Subset) / [マルチルック](Multilook) の順に読むと、upstream #850 の話（切り出したデータで緯度経度がずれる）まで追える。
+時系列解析の流れは [干渉画像](Interferogram) → [基準点と基準日](Reference-Point) → [ネットワークの逆解析](Network-Inversion) → [位相アンラップの誤り](Phase-Unwrapping-Error) → [DEM 誤差](DEM-Error) → [時間関数](Time-Function) の順（公式チュートリアルの順番）。
 
 ## 技術ドキュメント
 
@@ -17,6 +18,20 @@
 - **[切り出し（subset）](Subset)** - 範囲の指定方法・`SUBSET_XMIN` などの記録・開始位置を引き忘れるとずれる
 - **[マルチルック（multilook）](Multilook)** - 画素をまとめて粗くする・ルック数・座標の尺度が変わる
 - **[コヒーレンス（coherence）](Coherence)** - 位相の信頼度・空間コヒーレンスと時間コヒーレンス・コヒーレンス行列
+
+</details>
+
+<details>
+<summary><b>時系列解析のステップ</b> — <code>smallbaselineApp.py</code> の処理の流れに出てくる概念。公式チュートリアル（ARIA 版）の順</summary>
+
+- **[干渉画像（interferogram）](Interferogram)** - 2 回の撮影の位相の差・中身（変位・地形・大気・ノイズ）・時間基線と垂直基線
+- **[基準点と基準日（reference point / date）](Reference-Point)** - InSAR が相対値である理由・基準点の選び方・基準日の自動選択
+- **[ネットワークの逆解析（network inversion）](Network-Inversion)** - たくさんのペアから日付ごとの変位を解く・時間コヒーレンス・SBAS
+- **[位相アンラップの誤り（phase unwrapping error）](Phase-Unwrapping-Error)** - 2π の整数倍のずれ・3 枚の組で見つける・bridging などで直す
+- **[閉合位相の偏り（non-closure phase bias）](Closure-Phase-Bias)** - 整数倍でない小さなずれ・アンラップの誤りとの違い・出やすい場所を除く
+- **[DEM 誤差（DEM error）](DEM-Error)** - 標高データの誤差が垂直基線に比例して残る・画素ごとに推定して引く
+- **[GNSS との比較（GNSS validation）](GNSS-Validation)** - 視線方向に直して同じ局を基準に比べる・RMSE
+- **[時間関数（time function）](Time-Function)** - 直線・季節変動・段差などの足し算で時系列を表す
 
 </details>
 
@@ -50,6 +65,7 @@
 <details>
 <summary>クリックで展開</summary>
 
+- 2026-10-25: 追加 — 時系列解析のステップ 8 ページ（[干渉画像](Interferogram) / [基準点と基準日](Reference-Point) / [ネットワークの逆解析](Network-Inversion) / [位相アンラップの誤り](Phase-Unwrapping-Error) / [閉合位相の偏り](Closure-Phase-Bias) / [DEM 誤差](DEM-Error) / [GNSS との比較](GNSS-Validation) / [時間関数](Time-Function)）。[ドキュメントマップ](Documentation-Map)を作り直し（公式チュートリアル ARIA 版の振り返りで出てきた用語）
 - 2026-10-15: 追加 — 初学者向けの用語 10 ページ（[レーダー座標と地理座標](Radar-Coordinates) / [ルックアップテーブル](Lookup-Table) / [ジオコーディング](Geocoding) / [切り出し（subset）](Subset) / [マルチルック](Multilook) / [コヒーレンス](Coherence) / [HDF5](HDF5) / [tqdm](Tqdm) / [scipy の griddata](Scipy-Griddata) / [ptime.progressBar](Ptime-ProgressBar)）。[ドキュメントマップ](Documentation-Map)を作り直し（upstream #850 の調査で出てきた用語）
 - 2026-10-11: 追加 — [setuptools_scm](Setuptools-SCM) / [editable install](Editable-Install) / [pre-commit](Pre-Commit) / [ドキュメントマップ](Documentation-Map)（開発環境の構築時に調べたもの）
 

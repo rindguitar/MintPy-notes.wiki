@@ -27,4 +27,4 @@ plot_coherence_matrix.py inputs/ifgramStack.h5 --yx 216 310
 
 ## 関連
 
-- [マルチルック](Multilook)（空間コヒーレンスの推定には周りの画素を使う） / [レーダー座標と地理座標](Radar-Coordinates)
+- [マルチルック](Multilook)（空間コヒーレンスの推定には周りの画素を使う） / [レーダー座標と地理座標](Radar-Coordinates) / [ネットワークの逆解析](Network-Inversion)（時間コヒーレンスはここで出る） / [干渉画像](Interferogram)
