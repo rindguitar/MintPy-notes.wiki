@@ -17,7 +17,7 @@ flowchart LR
     I --> C
 ```
 
-- 欲しいのは**地表の変位**だけだが、地形の補正の残り（[DEM 誤差](DEM-Error)）、大気（対流圏・電離層）による電波の遅れ、ノイズなども混ざる。
+- 欲しいのは**地表の変位**だけだが、地形の補正の残り（[DEM 誤差](DEM-Error)）、大気（対流圏・電離層）による電波の遅れ（→ [対流圏遅延と補正](Tropospheric-Delay)）、ノイズなども混ざる。
   時系列解析の後半は、これらを見分けて取り除く作業
 - 位相は 1 周（2π）ごとに同じ値に戻る。Sentinel-1（波長約 5.6 cm）では、**視線方向に約 2.8 cm 動くと 1 周**（電波が往復するので波長の半分）
 - 観測される位相は −π〜π に折り畳まれている（wrapped）。これを連続した値につなぐのが位相アンラップ（→ [位相アンラップの誤り](Phase-Unwrapping-Error)）
@@ -45,4 +45,4 @@ flowchart LR
 
 ## 関連
 
-- [ネットワークの逆解析](Network-Inversion) / [位相アンラップの誤り](Phase-Unwrapping-Error) / [コヒーレンス](Coherence) / [DEM 誤差](DEM-Error)
+- [ネットワークの逆解析](Network-Inversion) / [位相アンラップの誤り](Phase-Unwrapping-Error) / [コヒーレンス](Coherence) / [DEM 誤差](DEM-Error) / [対流圏遅延と補正](Tropospheric-Delay)
