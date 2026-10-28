@@ -18,7 +18,7 @@ flowchart LR
     R --> C
 ```
 
-- InSAR は**衛星の視線方向（LOS）の動きしか測れない**ので、GNSS の 3 次元の動きを視線方向に投影してから比べる
+- InSAR は**衛星の[視線方向（LOS）](Line-Of-Sight)の動きしか測れない**ので、GNSS の 3 次元の動きを視線方向に投影してから比べる
 - InSAR は相対値（→ [基準点と基準日](Reference-Point)）なので、GNSS も同じ局を基準にした差にそろえる
 - 比べた結果のずれを RMSE（二乗平均平方根誤差）で表す。小さいほど一致している
 
@@ -40,4 +40,4 @@ GNSS のデータは UNR（ネバダ大学リノ校）の公開データを自�
 
 ## 関連
 
-- [基準点と基準日](Reference-Point) / [時間関数](Time-Function) / [対流圏遅延と補正](Tropospheric-Delay)
+- [基準点と基準日](Reference-Point) / [時間関数](Time-Function) / [対流圏遅延と補正](Tropospheric-Delay) / [視線方向（LOS）](Line-Of-Sight)
