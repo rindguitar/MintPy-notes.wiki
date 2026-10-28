@@ -36,7 +36,8 @@ GNSS のデータは UNR（ネバダ大学リノ校）の公開データを自�
 - 基準の局: P225。3 局（LRA4・ORE2・OREO）は除外
 - **RMSE 0.17 cm/年**（1.7 mm/年）
 - 出力: `gnss_enu2los_UNR.csv`（局ごとの視線方向の変位・速度）、`insar_vs_gnss_scatter.pdf`
+- **補正の良し悪しの判定にも使える。** [対流圏遅延と補正](Tropospheric-Delay)の `height_correlation` を入れると RMSE が 0.17 → 0.25 cm/年に悪化し、補正が本物の動きまで消していたことが分かった（2026-10-28）
 
 ## 関連
 
-- [基準点と基準日](Reference-Point) / [時間関数](Time-Function)
+- [基準点と基準日](Reference-Point) / [時間関数](Time-Function) / [対流圏遅延と補正](Tropospheric-Delay)

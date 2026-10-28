@@ -66,6 +66,7 @@
 <details>
 <summary>クリックで展開</summary>
 
+- 2026-10-28: 改訂 — [対流圏遅延と補正](Tropospheric-Delay) / [GNSS との比較](GNSS-Validation) に、補正を GNSS で評価した実例（`height_correlation` で本物の動きまで消えて GNSS と合わなくなった）を追記。[ドキュメントマップ](Documentation-Map)を更新
 - 2026-10-28: 追加 — [対流圏遅延と補正](Tropospheric-Delay)（チュートリアルの結果で速度と標高に相関が見つかったのをきっかけに）。[ドキュメントマップ](Documentation-Map)を作り直し
 - 2026-10-25: 追加 — 時系列解析のステップ 8 ページ（[干渉画像](Interferogram) / [基準点と基準日](Reference-Point) / [ネットワークの逆解析](Network-Inversion) / [位相アンラップの誤り](Phase-Unwrapping-Error) / [閉合位相の偏り](Closure-Phase-Bias) / [DEM 誤差](DEM-Error) / [GNSS との比較](GNSS-Validation) / [時間関数](Time-Function)）。[ドキュメントマップ](Documentation-Map)を作り直し（公式チュートリアル ARIA 版の振り返りで出てきた用語）
 - 2026-10-15: 追加 — 初学者向けの用語 10 ページ（[レーダー座標と地理座標](Radar-Coordinates) / [ルックアップテーブル](Lookup-Table) / [ジオコーディング](Geocoding) / [切り出し（subset）](Subset) / [マルチルック](Multilook) / [コヒーレンス](Coherence) / [HDF5](HDF5) / [tqdm](Tqdm) / [scipy の griddata](Scipy-Griddata) / [ptime.progressBar](Ptime-ProgressBar)）。[ドキュメントマップ](Documentation-Map)を作り直し（upstream #850 の調査で出てきた用語）

@@ -53,8 +53,18 @@ flowchart LR
 - 統合テストの FernandinaSenDT128 は ERA5 で補正していた。データに気象データ（`inputs/ERA5.h5`）が同梱されているので、アカウントなしで動く（`timeseries_SET_ERA5.h5` の `ERA5` がその印）
 - 公式チュートリアル（ARIA 版、サンフランシスコ湾）は `mintpy.troposphericDelay.method = no`（補正なし）。
   その結果、速度と標高の相関係数が 0.37 あり、標高 10 m 未満の中央値 −3.2 mm/年、400 m 以上で +2.6〜+2.9 mm/年になっていた。
-  地盤沈下・成層の大気・地図全体の傾きのどれがどれだけ効いているかは、補正して解き直すと切り分けられる（2026-10-28 時点で未実施）
+  そこで `height_correlation` で補正して解き直し、[GNSS との比較](GNSS-Validation)で評価した（2026-10-28）:
+
+  | | GNSS との RMSE | 相関 |
+  |---|---|---|
+  | 補正なし | **0.17 cm/年** | **0.88** |
+  | `height_correlation` | 0.25 cm/年 | 0.72 |
+  | `height_correlation` ＋ 傾きの除去 | 0.44 cm/年 | −0.15 |
+
+  **補正したほうが GNSS と合わなくなった。** この地域では本物の地面の動きが標高と相関している（東ほど標高が高く、東ほど視線方向に正）ので、
+  `height_correlation` が大気ではない本物の動きまで引いてしまった。
+  教訓: **補正後の見た目では良し悪しを決められない。独立した観測で確かめる。** 大気の影響そのものを見積もるなら、InSAR と独立した気象モデル（ERA5）を使う
 
 ## 関連
 
-- [干渉画像](Interferogram) / [DEM 誤差](DEM-Error)（こちらも標高に関係するが、原因は大気ではなく標高データの誤差） / [時間関数](Time-Function) / [基準点と基準日](Reference-Point)
+- [干渉画像](Interferogram) / [DEM 誤差](DEM-Error)（こちらも標高に関係するが、原因は大気ではなく標高データの誤差） / [時間関数](Time-Function) / [基準点と基準日](Reference-Point) / [GNSS との比較](GNSS-Validation)（補正の良し悪しを確かめる）
