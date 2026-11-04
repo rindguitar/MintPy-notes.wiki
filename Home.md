@@ -3,7 +3,7 @@
 [MintPy](https://github.com/insarlab/MintPy)（InSAR 時系列解析ツール）にコントリビュートするための用語集・調査メモ。
 全ページの繋がりは **[ドキュメントマップ](Documentation-Map)** を参照。
 
-**初めて読むなら:** [レーダー座標と地理座標](Radar-Coordinates) → [ルックアップテーブル](Lookup-Table) → [ジオコーディング](Geocoding)
+**初めて読むなら:** まず [MintPy とは](MintPy-Overview)（何をするソフトか・全体の流れ）。続けて [レーダー座標と地理座標](Radar-Coordinates) → [ルックアップテーブル](Lookup-Table) → [ジオコーディング](Geocoding)
 → [切り出し（subset）](Subset) / [マルチルック](Multilook) の順に読むと、upstream #850 の話（切り出したデータで緯度経度がずれる）まで追える。
 時系列解析の流れは [干渉画像](Interferogram) → [基準点と基準日](Reference-Point) → [ネットワークの逆解析](Network-Inversion) → [位相アンラップの誤り](Phase-Unwrapping-Error) → [DEM 誤差](DEM-Error) → [時間関数](Time-Function) の順（公式チュートリアルの順番）。
 
@@ -12,6 +12,7 @@
 <details>
 <summary><b>InSAR・MintPy の基礎</b> — 衛星画像の座標・品質の考え方。他の InSAR ソフトでも通じる知識</summary>
 
+- **[MintPy とは](MintPy-Overview)** - 何をするソフトか・全体の中での位置・処理の 4 段階・リポジトリの中身・結果を読むときの注意
 - **[レーダー座標と地理座標（radar / geo coordinates）](Radar-Coordinates)** - 衛星が撮ったままの格子と地図の格子・MintPy での見分け方
 - **[視線方向（LOS: line of sight）](Line-Of-Sight)** - InSAR が測れるのは 1 方向だけ・上下と東西が混ざる・2 方向の軌道や GNSS で分ける
 - **[ルックアップテーブル（lookup table）](Lookup-Table)** - 2 つの座標の対応表・ISCE 型と GAMMA 型の違い・値がどの格子の番号か
@@ -67,6 +68,7 @@
 <details>
 <summary>クリックで展開</summary>
 
+- 2026-11-04: 追加 — [MintPy とは](MintPy-Overview)（公式チュートリアルを経験したうえでのおさらい）。[ドキュメントマップ](Documentation-Map)を作り直し
 - 2026-10-28: 追加 — [視線方向（LOS）](Line-Of-Sight)（チュートリアルの「西が負」が沈下ではなく主に水平の動きだったことを GNSS で確かめた例）。[ドキュメントマップ](Documentation-Map)を作り直し
 - 2026-10-28: 改訂 — [対流圏遅延と補正](Tropospheric-Delay) / [GNSS との比較](GNSS-Validation) に、補正を GNSS で評価した実例（`height_correlation` で本物の動きまで消えて GNSS と合わなくなった）を追記。[ドキュメントマップ](Documentation-Map)を更新
 - 2026-10-28: 追加 — [対流圏遅延と補正](Tropospheric-Delay)（チュートリアルの結果で速度と標高に相関が見つかったのをきっかけに）。[ドキュメントマップ](Documentation-Map)を作り直し
